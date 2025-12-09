@@ -1,7 +1,6 @@
 // ===============================================
 // SAVES - Funciones de guardado (excepto stock)
 // ===============================================
-// ===== SAVES =====
 async function saveServicio() {
   const editId = $('#serv-edit-id').value;
   const propSel = $('#serv-propiedad-sel');
@@ -50,6 +49,7 @@ async function saveServicio() {
     toast(editId ? 'Servicio actualizado' : 'Servicio creado');
   } catch (e) { toast('Error', 'error'); }
 }
+
 async function savePropiedad() {
   const data = {
     cliente_email: S.clienteEmail,
@@ -193,6 +193,25 @@ async function saveAlertConfig() {
     await loadAll();
     toast('Configuración guardada');
   } catch (e) { toast('Error', 'error'); }
+}
+
+// ===== ACTIONS =====
+async function adjStock(id, delta) {
+  const item = S.inventario.find(i => i.id === id);
+  if (!item) return;
+  const newStock = Math.max(0, item.stock + delta);
+  
+  await fetch(`${API}/supa/patch/${TBL.inventario}?id=eq.${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ stock: newStock })
+  });
+  
+  item.stock = newStock;
+  renderStock();
+  renderDashboard();
+}
+
 function editServicio(id) {
   const s = S.servicios.find(x => x.id === id);
   if (!s) return;

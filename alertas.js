@@ -535,6 +535,3 @@ window.navigate = function(view) {
     calculateForecasts();
   }
 };
-</script>
-</body>
-</html>

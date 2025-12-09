@@ -387,3 +387,8 @@ function estadoBadge(e) {
 function empty(icon, text) {
   return `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-icon">${icon}</div><h3>${text}</h3></div>`;
 }
+
+// Exportar funciones globales para wrapping
+window.initApp = initApp;
+window.navigate = navigate;
+window.loadAll = loadAll;
